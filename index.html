@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>jordyhub — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #050914;
+    --surface: rgba(17,28,54,0.65);
+    --surface-2: rgba(26,42,74,0.75);
+    --ink: #F2F5FC;
+    --ink-soft: #93A2C2;
+    --ink-faint: #5C6C8F;
+    --line: rgba(99,140,255,0.18);
+    --primary: #4E7DFF;
+    --primary-ink: #7FA1FF;
+    --primary-tint: rgba(78,125,255,0.16);
+    --accent: #1FEFC7;
+    --accent-tint: rgba(31,239,199,0.14);
+    --gold: #FFC55C;
+    --gold-tint: rgba(255,197,92,0.15);
+    --danger: #FF5C7C;
+    --danger-tint: rgba(255,92,124,0.14);
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.35), 0 1px 1px rgba(0,0,0,0.25);
+    --shadow-md: 0 10px 30px rgba(0,0,0,0.45), 0 0 0 1px rgba(99,140,255,0.06), 0 8px 24px rgba(78,125,255,0.12);
+    --shadow-lg: 0 30px 70px rgba(0,0,0,0.6), 0 0 60px rgba(78,125,255,0.18);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{-webkit-tap-highlight-color:transparent;}
+
+  body{
+    font-family:'Inter', sans-serif;
+    background:
+      radial-gradient(circle at 1.5px 1.5px, rgba(120,155,255,0.08) 1.4px, transparent 0) 0 0/22px 22px,
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(78,125,255,0.30), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 10%, rgba(31,239,199,0.14), transparent 55%),
+      linear-gradient(180deg, #060B18 0%, #050914 45%, #040711 100%);
+    background-attachment: fixed;
+    color: var(--ink);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  a{color:inherit; text-decoration:none;}
+  button{font-family:inherit; cursor:pointer;}
+
+  .mono{ font-family:'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+  .display{ font-family:'Space Grotesk', sans-serif; }
+
+  /* ---------- Shell ---------- */
+  .shell{
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 18px 18px 64px;
+  }
+  @media (min-width:720px){
+    .shell{ padding: 28px 32px 80px; }
+  }
+
+  /* ---------- Header ---------- */
+  header.topbar{
+    display:flex;
+    flex-direction: column;
+    gap:14px;
+    margin-bottom: 22px;
+  }
+  @media (min-width:720px){
+    header.topbar{
+      flex-direction: row;
+      align-items:center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+  }
+
+  .telegram-strip{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background: var(--surface);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border:1px solid var(--line);
+    border-radius: 999px;
+    padding:9px 16px 9px 12px;
+    box-shadow: var(--shadow-sm);
+    width:fit-content;
+    max-width:100%;
+  }
+  .telegram-strip .dot{
+    width:8px; height:8px; border-radius:50%;
+    background: var(--ink-faint);
+    flex:none;
+  }
+  .telegram-strip .tg-icon{
+    width:26px; height:26px;
+    border-radius:50%;
+    background: linear-gradient(135deg,#2AABEE,#229ED9);
+    display:flex; align-items:center; justify-content:center;
+    flex:none;
+  }
+  .telegram-strip .tg-icon svg{ width:14px; height:14px; fill:#fff; }
+  .telegram-strip .tg-text{
+    font-size:13px;
+    color: var(--ink-soft);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .telegram-strip .tg-text strong{ color:var(--ink); font-weight:600; }
+
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    justify-content:flex-end;
+  }
+  .brand .mark{
+    width:38px; height:38px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, var(--primary), #1E2560);
+    box-shadow: 0 0 20px rgba(78,125,255,0.5);
+    position:relative;
+    flex:none;
+    display:grid;
+    place-items:center;
+  }
+  .brand .mark::before{
+    content:"";
+    width:18px; height:18px;
+    background-image:
+      linear-gradient(90deg, #fff 0 2px, transparent 2px 4px, #fff 4px 6px, transparent 6px 8px, #fff 8px 10px, transparent 10px 12px, #fff 12px 14px, transparent 14px 16px, #fff 16px 18px),
+      linear-gradient(0deg, #fff 0 2px, transparent 2px 4px, #fff 4px 6px, transparent 6px 8px, #fff 8px 10px, transparent 10px 12px, #fff 12px 14px, transparent 14px 16px, #fff 16px 18px);
+    background-blend-mode: screen;
+    opacity:0.95;
+  }
+  .brand .name{
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .brand .name span{ color: var(--primary); }
+
+  /* ---------- Hero / balance ---------- */
+  .hero{
+    position:relative;
+    background: linear-gradient(135deg, #0A1230 0%, #12245E 45%, #2452FF 130%);
+    border-radius: var(--radius-lg);
+    padding: 26px 22px;
+    color:#fff;
+    overflow:hidden;
+    box-shadow: var(--shadow-lg);
+    margin-bottom: 20px;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.16) 1.4px, transparent 0);
+    background-size: 20px 20px;
+    -webkit-mask-image: linear-gradient(120deg, transparent 25%, black 65%);
+    mask-image: linear-gradient(120deg, transparent 25%, black 65%);
+    pointer-events:none;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:-40%; right:-15%;
+    width:60%; height:160%;
+    background: radial-gradient(circle, rgba(31,239,199,0.35), transparent 65%);
+    filter: blur(10px);
+    pointer-events:none;
+  }
+  .hero-top{
+    position:relative;
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .hero-label{
+    font-size:12.5px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:rgba(255,255,255,0.65);
+    font-weight:600;
+  }
+  .hero-balance{
+    position:relative;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size: clamp(38px, 9vw, 54px);
+    line-height:1.05;
+    margin-top:6px;
+    letter-spacing:-0.01em;
+  }
+  .hero-balance .sym{
+    font-size:0.6em;
+    vertical-align: 4%;
+    opacity:0.85;
+    margin-right:2px;
+  }
+  .hero-badge{
+    position:relative;
+    background: rgba(255,255,255,0.14);
+    border:1px solid rgba(255,255,255,0.22);
+    backdrop-filter: blur(6px);
+    border-radius: 999px;
+    padding:6px 12px;
+    font-size:12px;
+    font-weight:600;
+    white-space:nowrap;
+  }
+  .hero-meta{
+    position:relative;
+    display:flex;
+    gap:22px;
+    margin-top:20px;
+    flex-wrap:wrap;
+  }
+  .hero-meta .item{
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+  }
+  .hero-meta .item .k{
+    font-size:11.5px;
+    color:rgba(255,255,255,0.6);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+  }
+  .hero-meta .item .v{
+    font-family:'JetBrains Mono', monospace;
+    font-weight:600;
+    font-size:16px;
+  }
+  .status-live{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:14px !important;
+  }
+  .spinner{
+    width:13px; height:13px;
+    border-radius:50%;
+    border:2px solid rgba(255,255,255,0.25);
+    border-top-color:#fff;
+    flex:none;
+    animation: spin 0.85s linear infinite;
+  }
+  @keyframes spin{ to{ transform: rotate(360deg); } }
+  .status-approved{ color: var(--accent); }
+  .check-dot{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:16px; height:16px;
+    border-radius:50%;
+    background: var(--accent);
+    color:#04211B;
+    font-size:10px;
+    font-weight:800;
+    flex:none;
+  }
+
+  /* ---------- Tabs ---------- */
+  nav.tabs{
+    display:flex;
+    gap:6px;
+    background: var(--surface);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border:1px solid var(--line);
+    border-radius: 999px;
+    padding:5px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 22px;
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+  nav.tabs::-webkit-scrollbar{ display:none; }
+  nav.tabs button{
+    flex:1 0 auto;
+    border:none;
+    background:transparent;
+    color: var(--ink-soft);
+    font-size:13.5px;
+    font-weight:600;
+    padding:10px 16px;
+    border-radius:999px;
+    transition: background 0.2s ease, color 0.2s ease;
+    white-space:nowrap;
+  }
+  nav.tabs button:hover{ color: var(--ink); background: var(--surface-2); }
+  nav.tabs button.active{
+    background: linear-gradient(135deg, var(--primary), #2F4FD6);
+    color:#fff;
+    box-shadow: 0 4px 16px rgba(78,125,255,0.4);
+  }
+
+  /* ---------- Panels ---------- */
+  .panel{ display:none; animation: rise 0.35s ease; }
+  .panel.active{ display:block; }
+  @keyframes rise{
+    from{ opacity:0; transform: translateY(6px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  .grid-3{
+    display:grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap:14px;
+  }
+  @media (min-width:640px){
+    .grid-3{ grid-template-columns: repeat(3, 1fr); }
+  }
+  .grid-5{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap:14px;
+  }
+  @media (min-width:640px){
+    .grid-5{ grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (min-width:960px){
+    .grid-5{ grid-template-columns: repeat(5, 1fr); }
+  }
+
+  .stat-list{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .stat-row{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    background: var(--surface);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border:1px solid var(--line);
+    border-radius: 18px;
+    padding:16px 18px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .stat-row:hover{
+    transform: translateX(3px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(99,140,255,0.4);
+  }
+  .stat-row .icon-wrap{
+    width:48px; height:48px;
+    border-radius:14px;
+    display:grid; place-items:center;
+    flex:none;
+  }
+  .stat-row .icon-wrap svg{ width:22px; height:22px; }
+  .stat-row .text{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+  }
+  .stat-row .text .label{
+    font-size:13px;
+    color: var(--ink-soft);
+    font-weight:500;
+  }
+  .stat-row .text .value{
+    font-family:'JetBrains Mono', monospace;
+    font-size:26px;
+    font-weight:700;
+    letter-spacing:-0.01em;
+  }
+
+  /* ---------- Cards with QR-corner motif ---------- */
+  .card{
+    position:relative;
+    background: var(--surface);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border:1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding:18px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .card:hover{
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(99,140,255,0.4);
+  }
+  .card::before, .card::after{
+    content:"";
+    position:absolute;
+    width:14px; height:14px;
+    border-color: var(--line);
+    opacity:0.9;
+    transition: border-color 0.2s ease;
+  }
+  .card::before{
+    top:8px; left:8px;
+    border-top:2px solid; border-left:2px solid;
+    border-top-left-radius:4px;
+  }
+  .card::after{
+    bottom:8px; right:8px;
+    border-bottom:2px solid; border-right:2px solid;
+    border-bottom-right-radius:4px;
+  }
+  .card:hover::before, .card:hover::after{ border-color: var(--primary-ink); }
+
+  .stat-card .icon-wrap{
+    width:38px; height:38px;
+    border-radius: 10px;
+    display:grid; place-items:center;
+    margin-bottom:14px;
+  }
+  .stat-card .icon-wrap svg{ width:19px; height:19px; }
+  .stat-card .label{
+    font-size:12.5px;
+    color: var(--ink-soft);
+    font-weight:600;
+    margin-bottom:4px;
+  }
+  .stat-card .value{
+    font-family:'JetBrains Mono', monospace;
+    font-size:28px;
+    font-weight:700;
+    letter-spacing:-0.01em;
+  }
+  .stat-card .sub{
+    font-size:12px;
+    color: var(--ink-faint);
+    margin-top:4px;
+  }
+
+  .icon-blue{ background: var(--primary-tint); color: var(--primary-ink); box-shadow: 0 0 0 1px rgba(78,125,255,0.25) inset, 0 0 18px rgba(78,125,255,0.25); }
+  .icon-teal{ background: var(--accent-tint); color: var(--accent); box-shadow: 0 0 0 1px rgba(31,239,199,0.25) inset, 0 0 18px rgba(31,239,199,0.2); }
+  .icon-gold{ background: var(--gold-tint); color: var(--gold); box-shadow: 0 0 0 1px rgba(255,197,92,0.25) inset, 0 0 18px rgba(255,197,92,0.2); }
+  .icon-red{ background: var(--danger-tint); color: var(--danger); box-shadow: 0 0 0 1px rgba(255,92,124,0.25) inset, 0 0 18px rgba(255,92,124,0.2); }
+  .icon-ink{ background: rgba(147,162,194,0.12); color: var(--ink-soft); box-shadow: 0 0 0 1px rgba(147,162,194,0.2) inset; }
+
+  /* ---------- Section headers ---------- */
+  .section-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin: 26px 0 14px;
+  }
+  .section-head h2{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:16.5px;
+    font-weight:600;
+  }
+  .section-head .count{
+    font-size:12px;
+    color: var(--ink-faint);
+    font-family:'JetBrains Mono', monospace;
+  }
+
+  /* ---------- Withdrawal status banner ---------- */
+  .status-banner{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    background: var(--gold-tint);
+    border:1px solid rgba(242,184,75,0.35);
+    border-radius: var(--radius-md);
+    padding:16px 18px;
+  }
+  .status-banner .pulse-dot{
+    width:10px; height:10px;
+    border-radius:50%;
+    background: var(--gold);
+    flex:none;
+    position:relative;
+  }
+  .status-banner .pulse-dot::after{
+    content:"";
+    position:absolute; inset:-6px;
+    border-radius:50%;
+    border:2px solid var(--gold);
+    opacity:0.5;
+    animation: pulse 1.8s ease-out infinite;
+  }
+  @keyframes pulse{
+    0%{ transform:scale(0.6); opacity:0.6; }
+    100%{ transform:scale(1.8); opacity:0; }
+  }
+  .status-banner .txt strong{
+    display:block;
+    font-size:14.5px;
+    font-weight:700;
+    color: var(--gold);
+  }
+  .status-banner .txt span{
+    font-size:12.5px;
+    color: #C9A570;
+  }
+  .status-banner.success{
+    background: var(--accent-tint);
+    border:1px solid rgba(31,239,199,0.35);
+  }
+  .status-banner.success .pulse-dot{ background: var(--accent); }
+  .status-banner.success .pulse-dot::after{ border-color: var(--accent); }
+  .status-banner.success .txt strong{ color: var(--accent); }
+  .status-banner.success .txt span{ color: #7FDFC9; }
+
+  /* ---------- Empty states ---------- */
+  .empty{
+    text-align:center;
+    padding: 40px 20px;
+    background: var(--surface);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border:1px dashed var(--line);
+    border-radius: var(--radius-md);
+  }
+  .empty .glyph{
+    width:44px; height:44px;
+    margin: 0 auto 14px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border:1px solid var(--line);
+    display:grid; place-items:center;
+    color: var(--ink-faint);
+    box-shadow: 0 0 20px rgba(78,125,255,0.15);
+  }
+  .empty .glyph svg{ width:20px; height:20px; }
+  .empty h3{
+    font-size:14.5px;
+    font-weight:600;
+    margin-bottom:4px;
+  }
+  .empty p{
+    font-size:13px;
+    color: var(--ink-soft);
+    max-width:320px;
+    margin:0 auto;
+  }
+
+
+
+  /* ---------- Live Claim Tasks ---------- */
+  .claim-tasks{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:14px;
+    margin-top:14px;
+  }
+  .claim-task{
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    align-items:center;
+    gap:16px;
+    background:var(--surface);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border:1px solid var(--line);
+    border-radius:var(--radius-md);
+    padding:14px 16px;
+    box-shadow:var(--shadow-sm);
+    animation:claimTaskIn .28s ease both;
+  }
+  .claim-task.is-claiming{
+    animation:claimTaskOut .24s ease forwards;
+    pointer-events:none;
+  }
+  .claim-qr{
+    width:76px;
+    height:76px;
+    border-radius:12px;
+    overflow:hidden;
+    background:var(--surface-2);
+    border:1px solid var(--line);
+    display:grid;
+    place-items:center;
+    flex:none;
+  }
+  .claim-qr img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    filter:blur(9px);
+    transform:scale(1.08);
+    user-select:none;
+    -webkit-user-drag:none;
+  }
+  .claim-qr .qr-lock{
+    position:absolute;
+    display:grid;
+    place-items:center;
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    background:rgba(5,9,20,.72);
+    border:1px solid rgba(255,255,255,.18);
+    color:#fff;
+    font-size:13px;
+  }
+  .claim-task .qr-wrap{position:relative;}
+  .claim-order{
+    min-width:0;
+  }
+  .claim-order .label{
+    font-size:11px;
+    color:var(--ink-faint);
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    margin-bottom:4px;
+  }
+  .claim-order .id{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    font-weight:700;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .claim-order .meta{
+    font-size:12px;
+    color:var(--ink-soft);
+    margin-top:5px;
+  }
+  .claim-action-wrap{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    gap:6px;
+    min-width:140px;
+  }
+  .claim-conflict{
+    display:none;
+    color:var(--danger);
+    font-size:11.5px;
+    line-height:1.3;
+    text-align:right;
+    max-width:190px;
+    font-weight:600;
+  }
+  .claim-conflict.show{
+    display:block;
+    padding:2px 0;
+  }
+  .claim-conflict.show{display:block;}
+  .claim-action{
+    border:none;
+    border-radius:999px;
+    padding:10px 16px;
+    font-size:13px;
+    font-weight:700;
+    color:#fff;
+    background:linear-gradient(135deg,var(--primary),#2F4FD6);
+    box-shadow:0 8px 22px rgba(78,125,255,.28);
+    transition:transform .15s ease,opacity .15s ease;
+    white-space:nowrap;
+  }
+  .claim-action:hover{transform:translateY(-1px);}
+  .claim-action:disabled{opacity:.45;cursor:not-allowed;transform:none;}
+  @keyframes claimTaskIn{
+    from{opacity:0;transform:translateY(8px) scale(.985);}
+    to{opacity:1;transform:translateY(0) scale(1);}
+  }
+  @keyframes claimTaskOut{
+    from{opacity:1;transform:translateY(0) scale(1);}
+    to{opacity:0;transform:translateY(-5px) scale(.985);}
+  }
+  @media(max-width:639px){
+    .claim-task{
+      grid-template-columns:auto 1fr;
+      gap:12px;
+    }
+    .claim-action-wrap{
+      grid-column:1 / -1;
+      width:100%;
+      align-items:stretch;
+    }
+    .claim-action{width:100%;}
+    .claim-conflict{
+      max-width:none;
+      text-align:center;
+    }
+    .claim-qr{width:64px;height:64px;}
+  }
+
+  /* ---------- Table (for populated states later) ---------- */
+  .tx-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 16px;
+    border-bottom:1px solid var(--line);
+    font-size:13.5px;
+  }
+  .tx-row:last-child{ border-bottom:none; }
+  .tx-row .tx-level{
+    font-size:11px;
+    font-weight:700;
+    padding:3px 8px;
+    border-radius:999px;
+  }
+  .tx-row .tx-level.l1{ background: var(--primary-tint); color: var(--primary-ink); }
+  .tx-row .tx-level.l2{ background: var(--accent-tint); color: var(--accent); }
+
+  /* ---------- Referral code card ---------- */
+  .ref-code-card{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  @media (min-width:640px){
+    .ref-code-card{ flex-direction:row; align-items:center; justify-content:space-between; }
+  }
+  .ref-code-card .ref-code-info .label{
+    font-size:12.5px;
+    color: var(--ink-soft);
+    font-weight:600;
+    margin-bottom:6px;
+  }
+  .ref-code-card .ref-code-info .code{
+    font-family:'JetBrains Mono', monospace;
+    font-size:24px;
+    font-weight:700;
+    letter-spacing:0.04em;
+    color: var(--primary-ink);
+  }
+  .ref-code-actions{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .ref-btn{
+    border:1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-size:13px;
+    font-weight:600;
+    padding:10px 16px;
+    border-radius:999px;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    white-space:nowrap;
+  }
+  .ref-btn svg{ width:15px; height:15px; }
+  .ref-btn:hover{ border-color: var(--primary); background: var(--primary-tint); transform: translateY(-1px); }
+  .ref-btn.copied{ border-color: var(--accent); color: var(--accent); background: var(--accent-tint); }
+
+  /* ---------- Payout methods ---------- */
+  .payout-form{
+    display:grid;
+    grid-template-columns: 1fr;
+    gap:14px;
+  }
+  @media (min-width:640px){
+    .payout-form{ grid-template-columns: 1fr 1fr; }
+  }
+  .payout-field{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+  .payout-field label{
+    font-size:12.5px;
+    font-weight:600;
+    color: var(--ink-soft);
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .payout-field label .tag{
+    font-size:10px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    color: var(--ink-faint);
+    background: var(--surface-2);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:1px 7px;
+  }
+  .payout-field input, .payout-field select{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13.5px;
+    color: var(--ink);
+    background: rgba(255,255,255,0.03);
+    border:1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding:11px 13px;
+    outline:none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    width:100%;
+  }
+  .payout-field input::placeholder{ font-family:'Inter', sans-serif; color: var(--ink-faint); }
+  .payout-field input:focus, .payout-field select:focus{
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(78,125,255,0.18);
+  }
+  .payout-actions{
+    grid-column: 1 / -1;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-top:2px;
+  }
+  .payout-save-btn{
+    border:none;
+    border-radius: 999px;
+    padding:11px 20px;
+    font-size:13.5px;
+    font-weight:700;
+    color:#fff;
+    background: linear-gradient(135deg, var(--primary), #2F4FD6);
+    box-shadow: 0 8px 22px rgba(78,125,255,0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .payout-save-btn:hover{ transform: translateY(-1px); box-shadow: 0 10px 26px rgba(78,125,255,0.45); }
+  .payout-save-btn:active{ transform: translateY(0); }
+
+  .form-msg{
+    font-size:12.5px;
+    font-weight:600;
+    min-height:1px;
+    display:none;
+  }
+  .form-msg.show{ display:block; }
+  .form-msg.success{ color: var(--accent); }
+  .form-msg.error{ color: var(--danger); }
+
+  /* ---------- Withdraw request ---------- */
+  .withdraw-form{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-top:14px;
+  }
+  @media (min-width:640px){
+    .withdraw-form{ flex-direction:row; align-items:flex-end; flex-wrap:wrap; }
+  }
+  .withdraw-field{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    flex:1;
+    min-width:160px;
+  }
+  .withdraw-field label{
+    font-size:12.5px;
+    font-weight:600;
+    color: var(--ink-soft);
+  }
+  .withdraw-field input, .withdraw-field select{
+    font-family:'JetBrains Mono', monospace;
+    font-size:14px;
+    color: var(--ink);
+    background: rgba(255,255,255,0.03);
+    border:1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding:11px 13px;
+    outline:none;
+    width:100%;
+  }
+  .withdraw-field input:focus, .withdraw-field select:focus{
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(78,125,255,0.18);
+  }
+  .withdraw-btn{
+    border:none;
+    border-radius: 999px;
+    padding:12px 22px;
+    font-size:14px;
+    font-weight:700;
+    color:#fff;
+    background: linear-gradient(135deg, var(--primary), #2F4FD6);
+    box-shadow: 0 8px 22px rgba(78,125,255,0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    white-space:nowrap;
+  }
+  .withdraw-btn:hover{ transform: translateY(-1px); box-shadow: 0 10px 26px rgba(78,125,255,0.45); }
+  .withdraw-btn:disabled{
+    opacity:0.45;
+    cursor:not-allowed;
+    transform:none;
+    box-shadow:none;
+  }
+  .withdraw-lock-note{
+    font-size:12.5px;
+    color: var(--danger);
+    margin-top:10px;
+    display:none;
+    align-items:center;
+    gap:6px;
+  }
+  .withdraw-lock-note.show{ display:flex; }
+
+  footer.note{
+    margin-top:34px;
+    text-align:center;
+    font-size:12px;
+    color: var(--ink-faint);
+  }
+
+  /* ---------- Auth gate ---------- */
+  .auth-wrap{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 28px 18px;
+  }
+  .auth-card{
+    width:100%;
+    max-width: 380px;
+    background: var(--surface);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border:1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 26px 24px 22px;
+    box-shadow: var(--shadow-lg);
+  }
+  .auth-brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    justify-content:center;
+    margin-bottom:22px;
+  }
+  .auth-brand .name{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:19px;
+    font-weight:700;
+  }
+  .auth-brand .name span{ color: var(--primary-ink); }
+
+  .auth-tabs{
+    display:flex;
+    gap:6px;
+    background: var(--surface-2);
+    border:1px solid var(--line);
+    border-radius: 999px;
+    padding:4px;
+    margin-bottom:20px;
+  }
+  .auth-tabs button{
+    flex:1;
+    border:none;
+    background:transparent;
+    color: var(--ink-soft);
+    font-size:13.5px;
+    font-weight:600;
+    padding:9px 10px;
+    border-radius:999px;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .auth-tabs button.active{
+    background: linear-gradient(135deg, var(--primary), #2F4FD6);
+    color:#fff;
+    box-shadow: 0 4px 14px rgba(78,125,255,0.4);
+  }
+
+  .auth-form{ display:none; flex-direction:column; gap:14px; }
+  .auth-form.active{ display:flex; }
+  .auth-form label{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    font-size:12.5px;
+    font-weight:600;
+    color: var(--ink-soft);
+  }
+  .auth-form input{
+    font-family:'Inter', sans-serif;
+    font-size:14px;
+    color: var(--ink);
+    background: rgba(255,255,255,0.03);
+    border:1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding:11px 13px;
+    outline:none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .auth-form input::placeholder{ color: var(--ink-faint); }
+  .auth-form input:focus{
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(78,125,255,0.18);
+  }
+  .auth-submit{
+    margin-top:4px;
+    border:none;
+    border-radius: 999px;
+    padding:12px 16px;
+    font-size:14px;
+    font-weight:700;
+    color:#fff;
+    background: linear-gradient(135deg, var(--primary), #2F4FD6);
+    box-shadow: 0 8px 22px rgba(78,125,255,0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .auth-submit:hover{ transform: translateY(-1px); box-shadow: 0 10px 26px rgba(78,125,255,0.45); }
+  .auth-submit:active{ transform: translateY(0); }
+
+  .auth-error{
+    font-size:12.5px;
+    color: var(--danger);
+    min-height:1px;
+    display:none;
+  }
+  .auth-error.show{ display:block; }
+
+  .auth-note{
+    margin-top:18px;
+    font-size:11.5px;
+    line-height:1.5;
+    color: var(--ink-faint);
+    text-align:center;
+  }
+
+  /* ---------- Signed-in user chip ---------- */
+  .user-chip{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background: var(--surface);
+    border:1px solid var(--line);
+    border-radius: 999px;
+    padding:5px 12px 5px 5px;
+    box-shadow: var(--shadow-sm);
+  }
+  .user-chip .avatar{
+    width:26px; height:26px;
+    border-radius:50%;
+    background: linear-gradient(135deg, var(--accent), var(--primary));
+    color:#06121A;
+    display:grid; place-items:center;
+    font-size:11.5px;
+    font-weight:700;
+    flex:none;
+  }
+  .user-chip .uname{
+    font-size:12.5px;
+    font-weight:600;
+    max-width:110px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .user-chip .logout-btn{
+    border:none;
+    background:transparent;
+    color: var(--ink-faint);
+    font-size:12px;
+    font-weight:600;
+    padding:4px 6px;
+    border-radius:8px;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+  .user-chip .logout-btn:hover{ color: var(--danger); background: var(--danger-tint); }
+
+
+header.topbar { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; }
+header.topbar .brand { grid-column:1; grid-row:1; justify-content:flex-start; }
+header.topbar .user-chip { grid-column:2; grid-row:1; justify-self:end; }
+header.topbar .telegram-strip { grid-column:1 / -1; grid-row:2; }
+@media(max-width:420px){ header.topbar .user-chip .uname { display:block; max-width:85px; } header.topbar .brand .name { font-size:18px; } }
+.auth-brand { justify-content:flex-start; }
+.payout-form { grid-template-columns:1fr; }
+</style>
+</head>
+<body>
+
+<!-- ============ AUTH GATE ============ -->
+<div class="auth-wrap" id="authWrap">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="name">jordy<span>hub</span></span>
+    </div>
+
+    <form class="auth-form active" id="loginForm">
+      <label>Worker access key<input type="password" id="loginKey" placeholder="WK-…" autocomplete="off" required></label>
+      <div class="auth-error" id="loginError" role="alert"></div>
+      <button class="auth-submit" type="submit">Log in with key</button>
+    </form>
+    <p class="auth-note">Enter the unique key provided by your administrator.</p>
+  </div>
+</div>
+
+<div class="shell" id="dashboardShell" style="display:none;">
+
+  <!-- ============ HEADER ============ -->
+  <header class="topbar">
+    <div class="telegram-strip" id="telegramStrip">
+      <span class="tg-icon">
+        <svg viewBox="0 0 24 24"><path d="M21.9 3.6 2.7 11.1c-1.3.5-1.3 1.2-.2 1.6l4.9 1.5 1.9 5.8c.2.6.5.8.9.8.5 0 .7-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14c.3-1.3-.4-1.9-1.6-1.2z"/></svg>
+      </span>
+      <span class="dot"></span>
+      <span class="tg-text" id="telegramText">No Telegram group link available</span>
+    </div>
+
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="name">jordy<span>hub</span></span>
+    </div>
+      <div class="user-chip" id="userChip" style="display:none;">
+        <span class="avatar" id="userAvatar"></span>
+        <span class="uname" id="userName"></span>
+        <button type="button" class="logout-btn" id="logoutBtn">Log out</button>
+      </div>
+  </header>
+
+  <!-- ============ HERO / BALANCE ============ -->
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="hero-label">Available balance</div>
+        <div class="hero-balance"><span class="sym">₹</span><span id="balanceValue">0</span></div>
+      </div>
+      <div class="hero-badge" id="rateBadge">₹30 per QR</div>
+    </div>
+    <div class="hero-meta">
+      <div class="item">
+        <span class="k">Rate per QR</span>
+        <span class="v" id="rateValue">₹30.00</span>
+      </div>
+      <div class="item">
+        <span class="k">Minimum withdrawal</span>
+        <span class="v" id="minWithdrawValue">₹100.00</span>
+      </div>
+      <div class="item">
+        <span class="k">Success rate</span>
+        <span class="v" id="heroRate">100%</span>
+      </div>
+      <div class="item">
+        <span class="k">Account status</span>
+        <span class="v status-live status-approved"><span class="check-dot">✓</span>Approved</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TABS ============ -->
+  <nav class="tabs" id="tabNav">
+    <button class="active" data-tab="dashboard">Dashboard</button>
+    <button data-tab="status">Status</button>
+    <button data-tab="claim">Claim Task</button>
+    <button data-tab="orders">Orders</button>
+    <button data-tab="payout">Payout Methods</button>
+    <button data-tab="withdraw">Withdraw</button>
+    <button data-tab="withdrawals">Withdrawal History</button>
+  </nav>
+
+  <!-- ============ PANEL: DASHBOARD ============ -->
+  <section class="panel active" id="panel-dashboard">
+
+    <div class="grid-3">
+      <div class="card stat-card">
+        <div class="icon-wrap icon-blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v2h-2zM19 15h2v2h-2zM15 19h2v2h-2zM19 19h2v2h-2z"/></svg>
+        </div>
+        <div class="label">Balance</div>
+        <div class="value mono">₹<span id="dashBalance">0</span></div>
+        <div class="sub">Updated automatically after each scan</div>
+      </div>
+
+      <div class="card stat-card">
+        <div class="icon-wrap icon-teal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div class="label">Rate per QR</div>
+        <div class="value mono" id="dashRate">₹30.00</div>
+        <div class="sub">Per successfully scanned QR</div>
+      </div>
+
+      <div class="card stat-card">
+        <div class="icon-wrap icon-gold">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h16M4 6h16v12H4z"/></svg>
+        </div>
+        <div class="label">Minimum withdrawal</div>
+        <div class="value mono" id="dashMinWithdraw">₹100.00</div>
+        <div class="sub">Balance required before you can withdraw</div>
+      </div>
+    </div>
+
+    <!-- Account ID -->
+    <div class="card ref-code-card" style="margin-top:10px;">
+      <div class="ref-code-info">
+        <div class="label">Your account ID (permanent, unique to you)</div>
+        <div class="code mono" id="userIdValueDash">—</div>
+      </div>
+      <div class="ref-code-actions">
+        <button type="button" class="ref-btn" id="copyUserIdBtnDash">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy Account ID
+        </button>
+      </div>
+    </div>
+
+
+    <!-- Withdrawal quick status -->
+    <div class="section-head">
+      <h2>Withdrawal</h2>
+    </div>
+    <div class="status-banner success">
+      <span class="pulse-dot"></span>
+      <div class="txt">
+        <strong>Account Approved</strong>
+        <span>Your next withdrawal request will appear here once submitted.</span>
+      </div>
+    </div>
+    <p class="auth-note" style="margin-top:10px;">Request a withdrawal from the <strong>Withdraw</strong> tab, and manage your payout details in the <strong>Payout Methods</strong> tab above.</p>
+  </section>
+
+  <!-- ============ PANEL: WITHDRAW ============ -->
+  <section class="panel" id="panel-withdraw">
+    <div class="section-head">
+      <h2>Withdraw</h2>
+    </div>
+    <div class="status-banner success">
+      <span class="pulse-dot"></span>
+      <div class="txt">
+        <strong>Account Approved</strong>
+        <span>Your next withdrawal request will appear here once submitted.</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <form class="withdraw-form" id="withdrawForm" novalidate>
+        <div class="withdraw-field">
+          <label for="withdrawMethod">Payout method</label>
+          <select id="withdrawMethod">
+            <option value="">Select a saved method…</option>
+          </select>
+        </div>
+        <div class="withdraw-field">
+          <label for="withdrawAmount">Amount (₹)</label>
+          <input type="number" id="withdrawAmount" min="0" step="1" placeholder="0">
+        </div>
+        <button type="submit" class="withdraw-btn" id="withdrawSubmitBtn">Withdraw</button>
+      </form>
+      <div class="withdraw-lock-note" id="withdrawLockNote">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span id="withdrawLockText">Minimum balance of ₹100 is required to withdraw.</span>
+      </div>
+      <span class="form-msg" id="withdrawMsg" style="margin-top:10px;"></span>
+      <p class="auth-note" style="margin-top:10px;">Manage your saved USDT (BEP20) wallet address in the <strong>Payout Methods</strong> tab above.</p>
+    </div>
+
+    <!-- Withdrawal history preview -->
+    <div class="section-head">
+      <h2>Withdrawal History</h2>
+      <span class="count" id="withdrawCountDash">0 records</span>
+    </div>
+    <div class="empty" id="withdrawEmptyDash">
+      <div class="glyph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h16M4 6h16v12H4z"/></svg>
+      </div>
+      <h3>No withdrawal yet</h3>
+      <p>Once you reach the ₹100 minimum and request a withdrawal, it'll be listed here with its status.</p>
+    </div>
+  </section>
+
+
+  <!-- ============ PANEL: PAYOUT METHODS ============ -->
+  <section class="panel" id="panel-payout">
+    <div class="section-head">
+      <h2>Payout Methods</h2>
+      <span class="count">Saved to your account</span>
+    </div>
+    <div class="card">
+      <form class="payout-form" id="payoutForm" novalidate>
+        <div class="payout-field">
+          <label for="payoutUsdt">USDT Wallet Address (BEP20) <span class="tag">Crypto</span></label>
+          <input type="text" id="payoutUsdt" placeholder="BEP20 address" autocomplete="off">
+        </div>
+        <div class="payout-actions">
+          <button type="submit" class="payout-save-btn">Save Payout Details</button>
+          <span class="form-msg" id="payoutMsg"></span>
+        </div>
+      </form>
+    </div>
+    <p class="auth-note" style="margin-top:10px;">These details are used to send your withdrawal — head to the <strong>Dashboard</strong> tab to request one.</p>
+  </section>
+
+  <!-- ============ PANEL: STATUS ============ -->
+  <section class="panel" id="panel-status">
+    <div class="section-head">
+      <h2>Task Stats</h2>
+      <span class="count" id="statusCount">4 metrics</span>
+    </div>
+    <div class="stat-list" id="statusGrid">
+      <!-- populated by JS from STATUS_DATA -->
+    </div>
+  </section>
+
+  <!-- ============ PANEL: CLAIM ============ -->
+  <section class="panel" id="panel-claim">
+    <div class="section-head">
+      <h2>Claim Task</h2>
+    </div>
+    <div class="status-banner success">
+      <span class="pulse-dot"></span>
+      <div class="txt">
+        <strong>Account Approved</strong>
+        <span id="claimBanner">There are currently no tasks to claim.</span>
+      </div>
+    </div>
+
+    <div class="claim-tasks" id="claimTasks" aria-live="polite"></div>
+    <div class="empty" id="claimEmpty" style="margin-top:14px;">
+      <div class="glyph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v2h-2zM19 15h2v2h-2zM15 19h2v2h-2zM19 19h2v2h-2z"/></svg>
+      </div>
+      <h3>No claimable tasks right now</h3>
+      <p>No tasks available. Please check back later.</p>
+    </div>
+    <div class="card" id="waitCard" style="margin-top:14px;">
+      <div class="section-head" style="margin-bottom:8px;">
+        <h2 style="font-size:16px;">Waiting room</h2>
+        <span class="count" id="waitState">Not waiting</span>
+      </div>
+      <p class="auth-note" id="waitText" style="margin:0 0 12px;"></p>
+      <button type="button" class="claim-action" id="waitBtn" style="width:100%;">Join waiting list</button>
+    </div>
+    <span class="form-msg" id="claimMsg" style="margin-top:10px;"></span>
+
+  </section>
+
+  <!-- ============ PANEL: ORDERS ============ -->
+  <section class="panel" id="panel-orders">
+    <div class="section-head">
+      <h2>Orders</h2>
+      <span class="count" id="ordersCountDash">0 records</span>
+    </div>
+    <span class="form-msg" id="ordersMsg" style="margin-top:10px;"></span>
+    <div class="claim-tasks" id="myTasks"></div>
+    <div class="empty" id="ordersEmpty" style="margin-top:14px;">
+      <div class="glyph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h16M4 6h16v12H4z"/></svg>
+      </div>
+      <h3>No orders yet</h3>
+      <p>Tasks you claim will show up here. Open the task, do it, then tap Mark done.</p>
+    </div>
+  </section>
+
+  <!-- ============ PANEL: WITHDRAWALS ============ -->
+  <section class="panel" id="panel-withdrawals">
+    <div class="section-head">
+      <h2>Withdrawal History</h2>
+      <span class="count" id="withdrawCount">0 records</span>
+    </div>
+    <div id="withdrawList">
+      <div class="empty">
+        <div class="glyph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h16M4 6h16v12H4z"/></svg>
+        </div>
+        <h3>No withdrawal yet</h3>
+        <p>Approved and pending withdrawals will show up here in order, newest first.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="note">jordyhub · Task dashboard</footer>
+</div>
+
+<script type="module">
+/* =====================================================================
+   ADMIN / BACKEND DATA LAYER
+   ---------------------------------------------------------------------
+   Replace the values below (or wire this object up to a real API
+   response) to drive the entire UI. Every render function reads only
+   from APP_DATA, so updating this object — or swapping the mock
+   fetchAppData() below for a real network call — is the only change
+   needed to go from placeholder to live data.
+===================================================================== */
+const APP_DATA = {
+  telegram: {
+    // Set to a real invite link (e.g. "https://t.me/yourgroup") to
+    // activate it; leave null/empty to show the placeholder text.
+    link: "https://t.me/jordyscanqrs"
+  },
+  wallet: {
+    balance: 0,
+    startingBalance: 0,         // ₹ current available balance
+    ratePerQr: 30,         // ₹ paid per scanned QR
+    minWithdrawal: 100      // ₹ minimum balance required to withdraw
+  },
+  withdrawal: {
+    // "waiting_admin_approval" | "approved" | "rejected" | "none"
+    currentStatus: "approved",
+    history: [
+      // { id, amount, status: "approved"|"pending"|"rejected", date }
+    ]
+  },
+  claim: {
+    claimable: 0,            // ₹ earned from accepted QR scans, ready to claim
+    history: [
+      // { id, amount, date }
+    ]
+  },
+  orders: {
+    history: [
+      // { id, amount, status: "processing"|"completed"|"rejected", date }
+    ]
+  },
+  status: {
+    claimed: 0,
+    success: 0,
+    failed: 0
+  }
+};
+
+/* Swap this for a real fetch() to your backend when ready. */
+async function fetchAppData(){
+  return APP_DATA;
+}
+
+/* ---------------------------------------------------------------------
+   RENDER FUNCTIONS
+--------------------------------------------------------------------- */
+function fmtInr(n){
+  return Number(n).toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+}
+
+function renderTelegram(data){
+  const text = document.getElementById('telegramText');
+  const strip = document.getElementById('telegramStrip');
+  if (data.telegram.link){
+    text.innerHTML = `<strong>Join the group</strong>`;
+    strip.style.cursor = 'pointer';
+    strip.onclick = () => window.open(data.telegram.link, '_blank');
+  } else {
+    text.textContent = 'No Telegram group link available';
+    strip.style.cursor = 'default';
+    strip.onclick = null;
+  }
+}
+
+function renderWallet(data){
+  document.getElementById('balanceValue').textContent = fmtInr(data.wallet.balance);
+  document.getElementById('dashBalance').textContent = fmtInr(data.wallet.balance);
+  document.getElementById('rateValue').textContent = '₹' + fmtInr(data.wallet.ratePerQr) + '.00';
+  document.getElementById('rateBadge').textContent = '₹' + fmtInr(data.wallet.ratePerQr) + ' per QR';
+  document.getElementById('minWithdrawValue').textContent = '₹' + fmtInr(data.wallet.minWithdrawal) + '.00';
+  document.getElementById('dashRate').textContent = '₹' + fmtInr(data.wallet.ratePerQr) + '.00';
+  document.getElementById('dashMinWithdraw').textContent = '₹' + fmtInr(data.wallet.minWithdrawal) + '.00';
+}
+
+const STATUS_META = [
+  { key: 'claimed', label: 'Claimed', icon: 'icon-blue', path: 'M9 5H5v16h14V5h-4M9 3h6v4H9zM8 12h8M8 16h8' },
+  { key: 'success', label: 'Success', icon: 'icon-teal', path: 'M20 6 9 17l-5-5' },
+  { key: 'failed', label: 'Failed', icon: 'icon-red', path: 'M18 6 6 18M6 6l12 12' }
+];
+
+function renderStatus(data){
+  const grid = document.getElementById('statusGrid');
+  grid.innerHTML = STATUS_META.map(m => `
+    <div class="stat-row">
+      <div class="icon-wrap ${m.icon}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="${m.path}"/></svg>
+      </div>
+      <div class="text">
+        <span class="label">${m.label}</span>
+        <span class="value mono">${data.status[m.key]}</span>
+      </div>
+    </div>
+  `).join('') + rateRowMarkup();
+  updateHeroRate();
+}
+
+function withdrawStatusLabel(s){
+  return { approved: 'Approved', paid: 'Paid', pending: 'Pending', rejected: 'Rejected' }[s] || s;
+}
+
+function renderWithdrawals(data){
+  const list = document.getElementById('withdrawList');
+  const count = data.withdrawal.history.length;
+  const countLabel = count + (count === 1 ? ' record' : ' records');
+  const countEl = document.getElementById('withdrawCount');
+  const countElDash = document.getElementById('withdrawCountDash');
+  if (countEl) countEl.textContent = countLabel;
+  if (countElDash) countElDash.textContent = countLabel;
+
+  if (count === 0){
+    list.innerHTML = `
+      <div class="empty">
+        <div class="glyph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h16M4 6h16v12H4z"/></svg>
+        </div>
+        <h3>No withdrawal yet</h3>
+        <p>Approved and pending withdrawals will show up here in order, newest first.</p>
+      </div>`;
+    return;
+  }
+  list.innerHTML = `<div class="card" style="padding:0;">` +
+    data.withdrawal.history.map(w => `
+      <div class="tx-row">
+        <span>₹${fmtInr(w.amount)}</span>
+        <span>${w.method ? escapeHtml(w.method) : ''}</span>
+        <span>${w.date}</span>
+        <span>${withdrawStatusLabel(w.status)}</span>
+      </div>
+    `).join('') + `</div>`;
+}
+
+/* ---------------------------------------------------------------------
+   PAYOUT METHODS (UPI / USDT / Binance Pay / PayPal)
+   ---------------------------------------------------------------------
+   Saved per-account, alongside the rest of the user record, via the
+   same localStorage-backed updateUser() used elsewhere in this file.
+   In production these fields should be written through an authenticated
+   API call and ideally masked/verified server-side before being trusted
+   for an actual payout.
+--------------------------------------------------------------------- */
+const PAYOUT_METHODS = [{ key: 'usdtAddress', field: 'payoutUsdt', label: 'USDT (BEP20)' }];
+
+function setFormMsg(id, text, type){
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = text;
+  el.classList.remove('success', 'error', 'show');
+  if (text){
+    el.classList.add('show', type === 'error' ? 'error' : 'success');
+  }
+}
+
+/* Populates the payout-methods form with whatever the logged-in user
+   already has saved, and rebuilds the withdrawal method dropdown from
+   the same data so a user can only pick a method they've actually
+   filled in. */
+function renderPayoutMethods(user){
+  const saved = (user && user.payoutMethods) || {};
+  PAYOUT_METHODS.forEach(m => {
+    const input = document.getElementById(m.field);
+    if (input && document.activeElement !== input) input.value = saved[m.key] || '';
+  });
+
+  const select = document.getElementById('withdrawMethod');
+  if (!select) return;
+  const prev = select.value;
+  const available = PAYOUT_METHODS.filter(m => saved[m.key]);
+  select.innerHTML = '<option value="">Select a saved method…</option>' +
+    available.map(m => `<option value="${m.key}">${m.label} — ${escapeHtml(saved[m.key])}</option>`).join('');
+  if (available.some(m => m.key === prev)) select.value = prev;
+}
+
+
+
+/* Disables the Withdraw button and shows an explanatory note whenever
+   the current wallet balance is below the configured minimum, so the
+   restriction is enforced both visually (disabled button) and again
+   inside the submit handler as a hard check. */
+function renderWithdrawLock(data){
+  const btn = document.getElementById('withdrawSubmitBtn');
+  const note = document.getElementById('withdrawLockNote');
+  const text = document.getElementById('withdrawLockText');
+  if (!btn || !note || !text) return;
+  const belowMin = data.wallet.balance < data.wallet.minWithdrawal;
+  btn.disabled = belowMin;
+  if (belowMin){
+    text.textContent = `Minimum balance of ₹${fmtInr(data.wallet.minWithdrawal)} is required to withdraw. Your current balance is ₹${fmtInr(data.wallet.balance)}.`;
+    note.classList.add('show');
+  } else {
+    note.classList.remove('show');
+  }
+}
+
+/* ---------------------------------------------------------------------
+   LIVE TASKS / CLAIMS / WITHDRAWALS (Firestore-backed)
+   ---------------------------------------------------------------------
+   Tasks come from the `tasks` collection (published by the admin page).
+   Claiming runs in a Firestore transaction so first-come-first-served is
+   enforced by the database. Security rules MUST back this up
+   (see firestore.rules).
+--------------------------------------------------------------------- */
+const MAX_VISIBLE_CLAIM_TASKS = 20;
+let claimTasks = new Map();   // status == 'available'
+const myTasks = new Map();    // tasks claimed by the logged-in worker
+
+function escapeHtml(value){
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[ch]));
+}
+function safeHttps(u){
+  try { const x = new URL(u); return x.protocol === 'https:' ? x.href : ''; } catch { return ''; }
+}
+const tsMs = t => (t && typeof t.toMillis === 'function') ? t.toMillis() : 0;
+
+function availableTaskMarkup(task){
+  const id = escapeHtml(task.id);
+  return `
+    <article class="claim-task" data-order-id="${id}">
+      <div class="qr-wrap"><div class="claim-qr" style="font-size:28px;">🧾</div></div>
+      <div class="claim-order">
+        <div class="label">Task</div>
+        <div class="id mono">${escapeHtml(task.name)}</div>
+        <div class="meta">₹${fmtInr(task.reward || 30)} · Available to claim</div>
+      </div>
+      <div class="claim-action-wrap">
+        <button type="button" class="claim-action" data-claim-order="${id}">Claim</button>
+      </div>
+    </article>`;
+}
+
+const MY_TASK_STATUS = {
+  claimed:   'In progress',
+  submitted: 'Submitted · awaiting review',
+  success:   'Approved',
+  failed:    'Rejected'
+};
+
+function myTaskMarkup(task){
+  const id = escapeHtml(task.id);
+  const link = safeHttps(task.link);
+  let actions = '';
+  if (task.status === 'claimed'){
+    actions = `
+      ${link ? `<a class="claim-action" style="display:inline-block;text-align:center;" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer">Open task</a>` : ''}
+      <button type="button" class="claim-action" style="background:var(--surface-2);box-shadow:none;border:1px solid var(--line);" data-submit-task="${id}">Mark done</button>`;
+  } else if (task.status === 'submitted' && link){
+    actions = `<a class="claim-action" style="display:inline-block;text-align:center;" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer">Open task</a>`;
+  }
+  return `
+    <article class="claim-task" data-order-id="${id}">
+      <div class="qr-wrap"><div class="claim-qr" style="font-size:28px;">📌</div></div>
+      <div class="claim-order">
+        <div class="label">Your task</div>
+        <div class="id mono">${escapeHtml(task.name)}</div>
+        <div class="meta">₹${fmtInr(task.reward || 30)} · ${MY_TASK_STATUS[task.status] || escapeHtml(task.status)}</div>
+      </div>
+      <div class="claim-action-wrap">${actions}</div>
+    </article>`;
+}
+
+function renderLiveClaimTasks(){
+  const list = document.getElementById('claimTasks');
+  const empty = document.getElementById('claimEmpty');
+  const mine = document.getElementById('myTasks');
+  const mineCount = document.getElementById('ordersCountDash');
+  const ordersEmpty = document.getElementById('ordersEmpty');
+  const banner = document.getElementById('claimBanner');
+  if (!list) return;
+
+  const avail = Array.from(claimTasks.values()).slice(0, MAX_VISIBLE_CLAIM_TASKS);
+  list.innerHTML = avail.map(availableTaskMarkup).join('');
+  if (empty) empty.style.display = avail.length ? 'none' : 'block';
+  if (banner) banner.textContent = avail.length
+    ? `${avail.length} task${avail.length === 1 ? '' : 's'} available to claim.`
+    : (waiting ? 'You are in the waiting list. A task will appear here when it is released.' : 'There are currently no tasks to claim.');
+
+  if (mine){
+    const rank = t => t.status === 'claimed' ? 0 : t.status === 'submitted' ? 1 : 2;
+    const rows = Array.from(myTasks.values()).sort((x, y) => rank(x) - rank(y) || tsMs(y.claimedAt) - tsMs(x.claimedAt)).slice(0, 30);
+    if (ordersEmpty) ordersEmpty.style.display = rows.length ? 'none' : 'block';
+    mine.innerHTML = rows.map(myTaskMarkup).join('');
+    if (mineCount) mineCount.textContent = rows.length + (rows.length === 1 ? ' record' : ' records');
+  }
+  renderWaitCard();
+}
+
+function startClaimTaskFeed(){ /* feeds are live from login; kept for the tab handler */ }
+function stopClaimTaskFeed(){}
+
+function renderClaim(data){
+  renderLiveClaimTasks();
+}
+
+/* ---------------------------------------------------------------------
+   SUCCESS RATE — rolling window of the last 50 reviewed tasks.
+   Missing slots count as success, so a new key starts at 100% and each
+   failed task in the window costs 2%. Derived from task history, never stored.
+--------------------------------------------------------------------- */
+const RATE_WINDOW = 50;
+function computeRate(){
+  const done = Array.from(myTasks.values())
+    .filter(t => t.status === 'success' || t.status === 'failed')
+    .sort((a, b) => tsMs(b.verifiedAt) - tsMs(a.verifiedAt))
+    .slice(0, RATE_WINDOW);
+  const failed = done.filter(t => t.status === 'failed').length;
+  return { rate: Math.round((RATE_WINDOW - failed) / RATE_WINDOW * 100), failed, success: done.length - failed };
+}
+function rateColor(r){ return r >= 90 ? 'var(--accent)' : r >= 70 ? 'var(--gold)' : 'var(--danger)'; }
+function rateRowMarkup(){
+  const r = computeRate();
+  return `
+    <div class="stat-row">
+      <div class="icon-wrap icon-gold">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8l-6.2 3.4 1.4-7L2 9.4l7-.9z"/></svg>
+      </div>
+      <div class="text">
+        <span class="label">Success rate · last ${RATE_WINDOW} tasks</span>
+        <span class="value mono" style="color:${rateColor(r.rate)}">${r.rate}%</span>
+        <span class="label">${r.success} approved · ${r.failed} failed</span>
+      </div>
+    </div>`;
+}
+function updateHeroRate(){
+  const el = document.getElementById('heroRate');
+  if (!el) return;
+  const r = computeRate();
+  el.textContent = r.rate + '%';
+  el.style.color = rateColor(r.rate);
+}
+
+/* ---------------------------------------------------------------------
+   WAITING ROOM — worker joins; admin sees the live count and releases a task.
+   A heartbeat keeps `seenAt` fresh; the admin ignores entries older than 2 min.
+--------------------------------------------------------------------- */
+const WAIT_STALE_MS = 120000;
+let waiting = false, waitChecked = false, hbTimer = null;
+
+function renderWaitCard(){
+  const card = document.getElementById('waitCard');
+  if (!card) return;
+  const n = claimTasks.size;
+  document.getElementById('waitState').textContent = waiting ? '● Waiting' : 'Not waiting';
+  document.getElementById('waitBtn').textContent = waiting ? 'Leave waiting list' : 'Join waiting list';
+  document.getElementById('waitText').textContent = waiting
+    ? (n ? 'A task is available above — claim it. You leave the waiting list once you claim.'
+         : 'You are in the waiting room. Keep this page open — a task will appear here as soon as it is released.')
+    : 'No task right now? Join the waiting list. The admin can see how many people are waiting and releases a task.';
+  card.style.display = (n && !waiting) ? 'none' : 'block';
+}
+async function beat(){
+  if (!AUTH.user || !waiting) return;
+  try { await updateDoc(doc(db, 'waiting', AUTH.user.id), { seenAt: Date.now() }); } catch (e) {}
+}
+function startHeartbeat(){ if (!hbTimer) hbTimer = setInterval(beat, 30000); }
+function stopHeartbeat(){ clearInterval(hbTimer); hbTimer = null; }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) beat(); });
+
+async function joinWaiting(){
+  if (!AUTH.user) return;
+  const now = Date.now();
+  try { await setDoc(doc(db, 'waiting', AUTH.user.id), { workerId: AUTH.user.id, joinedAt: now, seenAt: now }); }
+  catch (err) { setFormMsg('claimMsg', 'Could not join waiting list: ' + err.message, 'error'); }
+}
+async function leaveWaiting(){
+  if (!AUTH.user) return;
+  try { await deleteDoc(doc(db, 'waiting', AUTH.user.id)); } catch (e) {}
+}
+on('waitBtn', 'click', () => waiting ? leaveWaiting() : joinWaiting());
+
+/* Claim: atomic, first-come-first-served */
+on('claimTasks', 'click', async (e) => {
+  const btn = e.target.closest('[data-claim-order]');
+  if (!btn || !AUTH.user) return;
+  const id = btn.dataset.claimOrder;
+  btn.disabled = true;
+  setFormMsg('claimMsg', '', '');
+  try {
+    await runTransaction(db, async (tx) => {
+      const ref = doc(db, 'tasks', id);
+      const snap = await tx.get(ref);
+      if (!snap.exists() || snap.data().status !== 'available') throw new Error('TAKEN');
+      tx.update(ref, { status: 'claimed', workerId: AUTH.user.id, claimedAt: serverTimestamp() });
+    });
+    leaveWaiting();
+    document.querySelector('nav.tabs button[data-tab="orders"]')?.click();
+    setFormMsg('ordersMsg', 'Task claimed. Open it below, do the task, then tap Mark done.', 'success');
+  } catch (err) {
+    setFormMsg('claimMsg', err.message === 'TAKEN'
+      ? 'Someone else already claimed that task.'
+      : 'Could not claim task: ' + err.message, 'error');
+    btn.disabled = false;
+  }
+});
+
+/* Mark a claimed task as done (admin then verifies it) */
+on('myTasks', 'click', async (e) => {
+  const btn = e.target.closest('[data-submit-task]');
+  if (!btn || !AUTH.user) return;
+  btn.disabled = true;
+  try {
+    await updateDoc(doc(db, 'tasks', btn.dataset.submitTask), { status: 'submitted', submittedAt: serverTimestamp() });
+    setFormMsg('ordersMsg', 'Submitted for review.', 'success');
+  } catch (err) {
+    setFormMsg('ordersMsg', 'Could not submit: ' + err.message, 'error');
+    btn.disabled = false;
+  }
+});
+
+/* Save payout wallet on the worker's own doc */
+on('payoutForm', 'submit', async (e) => {
+  e.preventDefault();
+  if (!AUTH.user) return;
+  const addr = document.getElementById('payoutUsdt').value.trim();
+  if (!/^0x[a-fA-F0-9]{40}$/.test(addr)){
+    setFormMsg('payoutMsg', 'Enter a valid BEP20 address (0x followed by 40 hex characters).', 'error');
+    return;
+  }
+  try {
+    await updateDoc(doc(db, 'workers', AUTH.user.id), { payoutMethods: { usdtAddress: addr } });
+    setFormMsg('payoutMsg', 'Saved.', 'success');
+  } catch (err) {
+    setFormMsg('payoutMsg', 'Could not save: ' + err.message, 'error');
+  }
+});
+
+/* Request a withdrawal (admin pays manually and deducts the balance) */
+on('withdrawForm', 'submit', async (e) => {
+  e.preventDefault();
+  if (!AUTH.user) return;
+  const method = document.getElementById('withdrawMethod').value;
+  const wallet = AUTH.user.payoutMethods && AUTH.user.payoutMethods[method];
+  const amount = Math.floor(Number(document.getElementById('withdrawAmount').value));
+  const min = APP_DATA.wallet.minWithdrawal;
+  const pending = APP_DATA.withdrawal.history.filter(w => w.status === 'pending').reduce((t, w) => t + w.amount, 0);
+  const available = (Number(AUTH.user.balance) || 0) - pending;
+
+  if (!method || !wallet) return setFormMsg('withdrawMsg', 'Select a saved payout method.', 'error');
+  if (!(amount > 0))      return setFormMsg('withdrawMsg', 'Enter a valid amount.', 'error');
+  if (amount < min)       return setFormMsg('withdrawMsg', `Minimum withdrawal is ₹${fmtInr(min)}.`, 'error');
+  if (amount > available) return setFormMsg('withdrawMsg', `You can withdraw up to ₹${fmtInr(Math.max(available, 0))} (pending requests are already reserved).`, 'error');
+
+  const submitBtn = document.getElementById('withdrawSubmitBtn');
+  submitBtn.disabled = true;
+  try {
+    await addDoc(collection(db, 'withdrawals'), {
+      workerId: AUTH.user.id, amount, wallet, method: 'USDT (BEP20)',
+      status: 'pending', createdAt: serverTimestamp()
+    });
+    document.getElementById('withdrawAmount').value = '';
+    setFormMsg('withdrawMsg', 'Withdrawal requested. It will show as Paid once the admin sends it.', 'success');
+  } catch (err) {
+    setFormMsg('withdrawMsg', 'Could not request withdrawal: ' + err.message, 'error');
+  }
+  submitBtn.disabled = false;
+});
+
+function renderAll(data){
+  renderTelegram(data);
+
+  // Existing accounts keep the ₹15 opening balance.
+  // Newly registered accounts (marked with createdAt) start at ₹0.
+  const userBalance = AUTH.user ? Number(AUTH.user.balance)||0 : 0;
+  const userData = {
+    ...data,
+    wallet: {
+      ...data.wallet,
+      balance: userBalance
+    }
+  };
+
+  renderWallet(userData);
+  renderStatus(userData);
+  renderClaim(userData);
+  // Orders remain in their original empty state until connected.
+  renderWithdrawals(userData);
+  renderWithdrawLock(userData);
+  if (AUTH.user) renderPayoutMethods(AUTH.user);
+}
+
+/* ---------------------------------------------------------------------
+   AUTH GATE
+   ---------------------------------------------------------------------
+   Client-side only for now: there is no real backend, so "creating an
+   account" or "logging in" just validates the fields and unlocks the
+   dashboard for this browser session. Wire authRegister()/authLogin()
+   up to real API calls (and persist the session server-side) before
+   this goes live — right now nothing is verified or stored.
+--------------------------------------------------------------------- */
+const AUTH = {user:null};
+function on(id,event,handler){document.getElementById(id)?.addEventListener(event,handler);}
+function setAuthError(id,msg){const e=document.getElementById(id);e.textContent=msg;e.classList.toggle('show',!!msg);}
+function showAuth(){AUTH.user=null;document.getElementById('dashboardShell').style.display='none';document.getElementById('authWrap').style.display='flex';}
+function showDashboard(user){AUTH.user=user;document.getElementById('authWrap').style.display='none';document.getElementById('dashboardShell').style.display='block';document.getElementById('userChip').style.display='flex';document.getElementById('userName').textContent=user.name;document.getElementById('userAvatar').textContent=user.name.slice(0,1).toUpperCase();document.getElementById('userIdValueDash').textContent=user.id;APP_DATA.wallet.balance=Number(user.balance)||0;for(const k of ['claimed','success','failed'])APP_DATA.status[k]=Number(user[k])||0;APP_DATA.status.claimed=myTasks.size;renderAll(APP_DATA);}
+function updateUser(){throw Error('Payout saving is not connected yet');}
+/* Copy-to-clipboard buttons */
+function flashCopied(btn, label){
+  if (!btn) return;
+  const original = btn.innerHTML;
+  btn.classList.add('copied');
+  const pattern = label ? new RegExp(label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) : /Copy Referral (Code|Link)/;
+  btn.innerHTML = btn.innerHTML.replace(pattern, 'Copied!');
+  setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = original; }, 1600);
+}
+
+async function copyText(text){
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch (err){
+    console.warn('[referral] clipboard API unavailable, falling back:', err);
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      return true;
+    } catch (fallbackErr){
+      console.warn('[referral] fallback copy failed:', fallbackErr);
+      return false;
+    }
+  }
+}
+
+on('copyUserIdBtn', 'click', async () => {
+  if (!AUTH.user) return;
+  const btn = document.getElementById('copyUserIdBtn');
+  if (await copyText(AUTH.user.id)) flashCopied(btn, 'Copy Account ID');
+});
+
+on('copyUserIdBtnDash', 'click', async () => {
+  if (!AUTH.user) return;
+  const btn = document.getElementById('copyUserIdBtnDash');
+  if (await copyText(AUTH.user.id)) flashCopied(btn, 'Copy Account ID');
+});
+
+
+
+/* ---------------------------------------------------------------------
+   TABS
+--------------------------------------------------------------------- */
+on('tabNav', 'click', (e) => {
+  const btn = e.target.closest('button[data-tab]');
+  if (!btn) return;
+  document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  const panel = document.getElementById('panel-' + btn.dataset.tab);
+  if (panel) panel.classList.add('active');
+
+  if (btn.dataset.tab === 'claim'){
+    startClaimTaskFeed();
+  } else {
+    stopClaimTaskFeed();
+  }
+});
+
+/* ---------------------------------------------------------------------
+   INIT
+--------------------------------------------------------------------- */
+
+fetchAppData().then(renderAll).catch(err => console.error('[dashboard] failed to load data:', err));
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import {getFirestore,collection,query,where,onSnapshot,doc,addDoc,setDoc,deleteDoc,updateDoc,runTransaction,serverTimestamp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+const config={apiKey:'AIzaSyAQxCqIvuB3KiftA6ddmjiwlOdP6poxp10',authDomain:'jordyhub.firebaseapp.com',projectId:'jordyhub',storageBucket:'jordyhub.firebasestorage.app',messagingSenderId:'229304925150',appId:'1:229304925150:web:dc3b5767cc20f6a8f73b4f'};
+const app=initializeApp(config),auth=getAuth(app),db=getFirestore(app);
+let unsubs=[];
+function stopAll(){unsubs.forEach(f=>f());unsubs=[];waiting=false;waitChecked=false;stopHeartbeat();claimTasks=new Map();myTasks.clear();APP_DATA.withdrawal.history=[];APP_DATA.status={claimed:0,success:0,failed:0};}
+function refresh(){if(!AUTH.user)return;APP_DATA.status.claimed=myTasks.size;renderAll(APP_DATA);}
+function feedError(label){return err=>{console.error('['+label+']',err);setFormMsg('claimMsg','Could not load '+label+': '+err.message,'error');};}
+function startFeeds(workerId){
+  unsubs.push(onSnapshot(query(collection(db,'tasks'),where('status','==','available')),snap=>{
+    const before=claimTasks.size;claimTasks=new Map(snap.docs.map(d=>[d.id,{...d.data(),id:d.id}]));if(waiting&&before===0&&claimTasks.size>0)navigator.vibrate?.([200,100,200]);refresh();
+  },feedError('tasks')));
+  unsubs.push(onSnapshot(query(collection(db,'tasks'),where('workerId','==',workerId)),snap=>{
+    myTasks.clear();snap.docs.forEach(d=>myTasks.set(d.id,{...d.data(),id:d.id}));refresh();
+  },feedError('your tasks')));
+  unsubs.push(onSnapshot(query(collection(db,'withdrawals'),where('workerId','==',workerId)),snap=>{
+    APP_DATA.withdrawal.history=snap.docs.map(d=>{const x=d.data(),ms=tsMs(x.createdAt)||Date.now();
+      return {id:d.id,amount:Number(x.amount)||0,status:x.status,method:x.method||'USDT (BEP20)',ms,date:new Date(ms).toLocaleDateString('en-IN')};
+    }).sort((a,b)=>b.ms-a.ms);refresh();
+  },feedError('withdrawals')));
+  unsubs.push(onSnapshot(doc(db,'waiting',workerId),snap=>{
+    const d=snap.exists()?snap.data():null;
+    if(!waitChecked){waitChecked=true;if(d&&Date.now()-(d.seenAt||0)>WAIT_STALE_MS){deleteDoc(snap.ref).catch(()=>{});waiting=false;stopHeartbeat();renderWaitCard();return;}}
+    waiting=!!d;waiting?startHeartbeat():stopHeartbeat();refresh();
+  },feedError('waiting')));
+}
+on('loginForm','submit',async e=>{e.preventDefault();const input=document.getElementById('loginKey'),key=input.value.trim().toUpperCase();if(!/^WK-(?:(?:[A-F0-9]{8}-){5}[A-F0-9]{8}|(?:[A-F0-9]{4}-){3}[A-F0-9]{4})$/.test(key)){setAuthError('loginError','Invalid worker key.');return;}try{const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key))),b=>b.toString(16).padStart(2,'0')).join('');await signInWithEmailAndPassword(auth,hash+'@workers.jordyhub.invalid',key);input.value='';}catch(e){console.error('[login]',e);setAuthError('loginError','Login failed ('+(e.code||e.message||'error')+'). Check your key or contact your admin.');}});
+on('logoutBtn','click',async()=>{await leaveWaiting();signOut(auth);});
+onAuthStateChanged(auth,u=>{
+  stopAll();showAuth();
+  if(!u)return;
+  unsubs.push(onSnapshot(query(collection(db,'workers'),where('authUid','==',u.uid)),snap=>{
+    const d=snap.docs[0];
+    if(!d||!d.data().active){signOut(auth);setAuthError('loginError','Key is inactive or not assigned.');return;}
+    const first=!AUTH.user;
+    setAuthError('loginError','');
+    showDashboard({...d.data(),id:d.id});
+    if(first)startFeeds(d.id);
+  },err=>{console.error('[workers]',err);showAuth();setAuthError('loginError','Database access denied. Check Firestore rules.');}));
+});
+
+</script>
+
+</body>
+</html>
